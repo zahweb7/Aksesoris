@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nara Accessories</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"><style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fafafa;
+color:#333;
+}
+
+/* NAVBAR */
+
+header{
+background:white;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 7%;
+}
+
+.logo{
+font-size:20px;
+font-weight:600;
+color:#d48c9c;
+}
+
+.menu{
+display:flex;
+gap:18px;
+}
+
+.menu a{
+text-decoration:none;
+color:#444;
+font-size:14px;
+}
+
+.menu a:hover{
+color:#d48c9c;
+}
+
+.hamburger{
+display:none;
+font-size:24px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+background:linear-gradient(135deg,#ffe8ec,#fff);
+padding:90px 20px;
+text-align:center;
+}
+
+.hero h1{
+font-size:34px;
+}
+
+.hero p{
+color:#777;
+margin-top:10px;
+}
+
+/* SECTION */
+
+.section{
+padding:70px 7%;
+opacity:0;
+transform:translateY(40px);
+transition:.7s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.section h2{
+text-align:center;
+margin-bottom:40px;
+}
+
+/* PRODUK */
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.product{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+transition:.3s;
+}
+
+.product:hover{
+transform:translateY(-6px);
+}
+
+.product img{
+width:100%;
+height:180px;
+object-fit:cover;
+cursor:pointer;
+}
+
+.product-info{
+padding:15px;
+}
+
+.product-info h3{
+font-size:15px;
+}
+
+.price{
+color:#d48c9c;
+font-weight:600;
+margin:5px 0;
+}
+
+.desc{
+font-size:13px;
+color:#777;
+margin-bottom:10px;
+}
+
+.btn{
+display:inline-block;
+padding:7px 14px;
+font-size:13px;
+background:#d48c9c;
+color:white;
+border-radius:6px;
+text-decoration:none;
+}
+
+/* GRID UMUM */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* MAP */
+
+.map{
+width:100%;
+height:350px;
+border-radius:10px;
+border:0;
+}
+
+/* FOOTER */
+
+footer{
+background:#222;
+color:#ccc;
+padding:50px 7%;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px;
+}
+
+footer h4{
+color:white;
+margin-bottom:10px;
+}
+
+.copy{
+margin-top:30px;
+text-align:center;
+font-size:13px;
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+
+/* FLOATING WA */
+
+.floating{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:14px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.products{
+grid-template-columns:repeat(2,1fr);
+}
+
+.menu{
+position:absolute;
+top:60px;
+left:0;
+width:100%;
+background:white;
+flex-direction:column;
+display:none;
+padding:20px;
+}
+
+.menu.show{
+display:flex;
+}
+
+.hamburger{
+display:block;
+}
+
+}
+
+</style></head><body><header><div class="navbar"><div class="logo">💎 Nara Accessories</div><div class="menu" id="menu"><a href="#home">Home</a>
+<a href="#produk">Produk</a>
+<a href="#kategori">Kategori</a>
+<a href="#terbaru">Terbaru</a>
+<a href="#promo">Promo</a>
+<a href="#best">Best Seller</a>
+<a href="#testimoni">Testimoni</a>
+<a href="#tentang">Tentang</a>
+<a href="#order">Cara Order</a>
+<a href="#faq">FAQ</a>
+<a href="#lokasi">Lokasi</a>
+<a href="#kontak">Kontak</a>
+
+</div><div class="hamburger" onclick="toggleMenu()">☰</div></div></header><section class="hero" id="home"><h1>Nara Accessories</h1>
+<p>Aksesoris Cantik Untuk Semua</p></section><section class="section" id="produk"><h2>Produk Kami</h2><div class="products"><div class="product"><img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1" onclick="openImg(this.src)"><div class="product-info"><h3>Cincin Elegan</h3><div class="price">Rp25.000</div><div class="desc">Cincin wanita elegan cocok untuk berbagai acara.</div><a class="btn" href="https://wa.me/6285346502278?text=Saya%20ingin%20membeli%20Cincin%20Elegan">Beli</a>
+
+</div></div><div class="product"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a" onclick="openImg(this.src)"><div class="product-info"><h3>Gelang Cantik</h3><div class="price">Rp30.000</div><div class="desc">Gelang wanita model modern dan fashionable.</div><a class="btn" href="https://wa.me/6285346502278?text=Saya%20ingin%20membeli%20Gelang%20Cantik">Beli</a>
+
+</div></div><div class="product"><img src="https://images.unsplash.com/photo-1608042314453-ae338d80c427" onclick="openImg(this.src)"><div class="product-info"><h3>Anting Fashion</h3><div class="price">Rp20.000</div><div class="desc">Anting simple cocok untuk sehari-hari.</div><a class="btn" href="https://wa.me/6285346502278?text=Saya%20ingin%20membeli%20Anting%20Fashion">Beli</a>
+
+</div></div><div class="product"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f" onclick="openImg(this.src)"><div class="product-info"><h3>Kalung Mewah</h3><div class="price">Rp35.000</div><div class="desc">Kalung elegan membuat penampilan lebih mewah.</div><a class="btn" href="https://wa.me/6285346502278?text=Saya%20ingin%20membeli%20Kalung%20Mewah">Beli</a>
+
+</div></div></div></section><section class="section" id="kategori"><h2>Kategori</h2><div class="grid"><div class="card">Cincin</div>
+<div class="card">Gelang</div>
+<div class="card">Anting</div>
+<div class="card">Kalung</div></div></section><section class="section" id="terbaru"><h2>Produk Terbaru</h2><p style="text-align:center">Model aksesoris terbaru setiap minggu.</p></section><section class="section" id="promo"><h2>Promo</h2><p style="text-align:center">Diskon hingga 30% untuk produk pilihan.</p></section><section class="section" id="best"><h2>Best Seller</h2><p style="text-align:center">Produk paling banyak dibeli pelanggan.</p></section><section class="section" id="testimoni"><h2>Testimoni</h2><div class="grid"><div class="card">Barang bagus ⭐⭐⭐⭐⭐<br>- Siti</div>
+<div class="card">Harga murah kualitas bagus<br>- Rina</div>
+<div class="card">Admin ramah dan cepat<br>- Dinda</div></div></section><section class="section" id="tentang"><h2>Tentang Toko</h2><p style="text-align:center;max-width:600px;margin:auto">Nara Accessories adalah toko aksesoris wanita yang menyediakan berbagai produk seperti cincin, gelang, anting dan kalung dengan desain modern.
+
+</p></section><section class="section" id="order"><h2>Cara Order</h2><p style="text-align:center">Pilih produk → klik tombol beli → chat WhatsApp → lakukan pembayaran.
+
+</p></section><section class="section" id="faq"><h2>FAQ</h2><p style="text-align:center">Apakah bisa COD? Ya bisa.<br>
+Apakah bisa kirim luar kota? Bisa.
+
+</p></section><section class="section" id="lokasi"><h2>Lokasi Toko</h2><iframe class="map"
+src="https://maps.google.com/maps?q=Pasar%20Induk%20Alabio&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe></section><section class="section" id="kontak"><h2>Kontak</h2><p style="text-align:center">WhatsApp: 085346502278
+<br><br>
+
+<a class="btn" href="https://wa.me/6285346502278">Chat WhatsApp</a>
+
+</p></section><footer><div class="footer-grid"><div><h4>Nara Accessories</h4>Aksesoris wanita modern.
+
+</div><div><h4>Menu</h4>Produk<br>
+Promo<br>
+Kontak
+
+</div><div><h4>Kontak</h4>WhatsApp: 085346502278
+
+</div></div><div class="copy">© 2026 Nara Accessories
+
+</div></footer><a class="floating" href="https://wa.me/6285346502278">💬</a>
+
+<div class="lightbox" id="lightbox" onclick="closeImg()"><img id="lightbox-img"></div><script>
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
+}
+
+function openImg(src){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("lightbox-img").src=src;
+}
+
+function closeImg(){
+document.getElementById("lightbox").style.display="none";
+}
+
+const sections=document.querySelectorAll(".section");
+
+window.addEventListener("scroll",()=>{
+
+sections.forEach(sec=>{
+
+const top=sec.getBoundingClientRect().top;
+const trigger=window.innerHeight-100;
+
+if(top<trigger){
+sec.classList.add("show");
+}
+
+});
+
+});
+
+</script></body>
+</html>
